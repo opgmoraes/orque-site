@@ -3,7 +3,7 @@
 .bio{overflow-x:clip}
 .bio:before{display:none}
 .depth{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-2}
-.depth div{position:absolute;right:-7%;bottom:-22%;width:min(68vw,790px);aspect-ratio:1;opacity:.09;
+.depth div{position:absolute;right:-7%;bottom:-22%;width:min(68vw,790px);aspect-ratio:1;opacity:.17;
  mask:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NDAiIGhlaWdodD0iNTQwIiB2aWV3Qm94PSIwIDAgNTQwIDU0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJPcnF1ZSI+PHBhdGggZmlsbD0iIzBEOERBNiIgZD0iTTMyNSA0NkgyMDJDMTA4IDQ2IDM2IDExOCAzNiAyMTFWMzA0SDE4MkMxOTQgMzA0IDIwMSAyOTcgMjAxIDI4NVYyMzRDMjAxIDIyMiAyMDggMjE1IDIyMCAyMTVIMzI1VjQ2WiIvPjxyZWN0IHg9IjIxMyIgeT0iMjI3IiB3aWR0aD0iMTEzIiBoZWlnaHQ9Ijk0IiByeD0iNCIgZmlsbD0iIzNDNjBFOSIvPjxwYXRoIGZpbGw9IiMwRDhEQTYiIGQ9Ik0zNTkgMjMxSDUwNFYzNDlDNTA0IDQzNiA0MzkgNDk0IDM1MiA0OTRIMjEzVjM1MkMyMTMgMzQwIDIyMCAzMzMgMjMyIDMzM0gzMjJDMzM0IDMzMyAzNDEgMzI2IDM0MSAzMTRWMjQ5QzM0MSAyMzcgMzQ3IDIzMSAzNTkgMjMxWiIvPjwvc3ZnPg==) center/contain no-repeat;
  background:linear-gradient(125deg,#b1fff8 6%,#70efff33 39%,#fff 52%,#618fff55 74%,#fff);
  background-size:180% 100%;transform:translate3d(var(--dx,0px),var(--dy,0px),0)}
@@ -33,11 +33,17 @@
  .bio main a:before,.bio main a:after{--x:16%;--y:0%}
 }
 @media(prefers-reduced-motion:no-preference){
+ .bio{background-size:112% 112%;animation:bioBreath 13s ease-in-out infinite alternate}
+ .bio .depth{animation:bioDepth 11s ease-in-out infinite alternate}
+ .bio main a:not(.insta):before{animation:bioSweep 8s ease-in-out 1.2s infinite}
+ @keyframes bioBreath{from{background-position:0% 0%,100% 100%,50% 50%}to{background-position:8% 6%,92% 94%,50% 50%}}
+ @keyframes bioDepth{from{transform:translateY(0) scale(1)}to{transform:translateY(-13px) scale(1.025)}}
+ @keyframes bioSweep{0%,52%,100%{background-position:0 0,105% 0;opacity:.42}68%{background-position:0 0,-5% 0;opacity:.8}}
  .bio main>img,.bio main h1 b,.bio main p,.bio main a{animation:arrive .68s cubic-bezier(.18,.82,.24,1) backwards}
  .bio main h1 b{animation-delay:95ms}.bio main h1 b:last-child{animation-delay:175ms}.bio main p{animation-delay:255ms}
  .bio main a{animation-delay:320ms;transition:transform .42s cubic-bezier(.16,1,.3,1),scale .48s cubic-bezier(.19,1.72,.32,1),box-shadow .4s}
  .bio main a:nth-of-type(2){animation-delay:395ms}.bio main a:nth-of-type(3){animation-delay:470ms}.bio main a.insta{animation-delay:545ms}
- .bio a:not(.insta):before{animation:glint 1.7s ease-in-out .6s backwards;transition:opacity .3s}
+ .bio a:not(.insta):before{transition:opacity .3s}
  .bio a:nth-of-type(2):before{animation-delay:.76s}.bio a:nth-of-type(3):before{animation-delay:.92s}
  .bio main a svg{transition:translate .38s cubic-bezier(.15,1.55,.4,1)}
  .bio main a:active{scale:.968;transition:scale 80ms ease-out}
