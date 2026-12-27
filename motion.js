@@ -25,7 +25,7 @@ function depart(){
  function opening(){
   if(reduced.matches||location.hash&&location.hash!=='#inicio'||scrollY>80)return
   let delay=120
-  move(mark,[{opacity:0,transform:'translateY(16px) scale(.78) rotate(-12deg)'},{opacity:1,transform:'scale(1.03)',offset:.7},{transform:'none'}],820)
+  move(mark,[{opacity:0,transform:'translateY(10px) scale(.94) rotate(-4deg)'},{opacity:1,transform:'none'}],760)
   const textNodes=[heading.firstChild,heading.querySelector('span').firstChild]
   textNodes.forEach((node,row)=>{
    const fragment=document.createDocumentFragment()
@@ -38,16 +38,12 @@ function depart(){
    })
    node.replaceWith(fragment)
   })
-  const animations=all('h1 b').map((b,i)=>move(b,[
-   {opacity:0,transform:'translateY(.34em) rotateX(-20deg)',filter:'blur(6px)'},
-   {opacity:1,transform:'none',filter:'blur(0px)'}
+  all('h1 b').forEach((b,i)=>move(b,[
+   {opacity:0,transform:'translateY(.18em)'},
+   {opacity:1,transform:'translateY(0)'}
   ],660,delay+i*50+(i>=4?70:0)))
   enter($('.intro p'),510)
   all('.actions a').forEach((a,i)=>enter(a,610+i*80))
-  Promise.allSettled(animations.map(a=>a.finished)).then(()=>{
-   all('h1 b').forEach(b=>b.replaceWith(b.textContent))
-   heading.normalize()
-  })
  }
  opening()
  let x=0,y=0,tx=0,ty=0,frame=0,dirty=true

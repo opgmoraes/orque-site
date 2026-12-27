@@ -3,7 +3,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function move(el,frames,duration=650,delay=0){
  if(!reduced.matches)return el.animate(frames,{duration,delay,easing:'cubic-bezier(.19,.8,.23,1)',fill:'backwards'})
 }
-function enter(el,delay=0){move(el,[{opacity:0,transform:'translateY(25px)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}],740,delay)}
+function enter(el,delay=0){move(el,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],720,delay)}
 all('[data-wa]').forEach(a=>a.href='https://wa.me/5561936182176?text='+encodeURIComponent('Oi! Quero acesso antecipado à Orque. Como faço para participar?'))
 function menu(open){$('header').classList.toggle('open',open);$('.menu').setAttribute('aria-expanded',open)}
 document.addEventListener('click',e=>menu(e.target.closest('.menu')&&!$('header').classList.contains('open')))
