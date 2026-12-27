@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orque — WhatsApp e agenda para clínicas</title>
+<meta name="description" content="Conheça a Orque. Atendimento com IA no WhatsApp, agendamentos, confirmações e lista de espera para clínicas.">
+<link rel="icon" href="assets/symbol-color.svg"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+<link rel="stylesheet" href="motion.css"><script defer src="motion.js"></script></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 1a10.8 10.8 0 0 0-9.4 16.2L1 23l6-1.57A10.8 10.8 0 1 0 12 1zm0 2a8.8 8.8 0 1 1-4.7 16.25l-3.45.9.93-3.37A8.8 8.8 0 0 1 12 3zM8 7.1c.44-.1 1-.1 1.2.36l1.02 2.41c.23.55-.45 1.06-.88 1.62-.15.19-.12.36 0 .56a7.44 7.44 0 0 0 3.8 3.22c.27.1.45.07.61-.15l1.08-1.29c.2-.25.44-.26.75-.12l2.24 1.08c.35.16.4.33.36.72-.12 1.4-1.35 2.37-2.83 2.4-2.35.02-5.27-1.9-6.75-3.58-1.7-1.93-3.4-5.13-.6-7.23z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+</defs></svg>
+<header class="glass"><a href="#inicio"><img class="logo" src="assets/lockup-horizontal-color.svg" alt="Orque · início"></a>
+<nav id="links"><a href="#como">Como funciona</a><a href="#publico">Para quem</a><a href="#duvidas">Dúvidas</a></nav>
+<a class="contact" href="#contato">Contato <svg><use href="#arrow"/></svg></a><button class="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"></button></header>
+<main>
+<section id="inicio"><div class="aurora" aria-hidden="true"></div><div class="drift" aria-hidden="true"><div class="ghost"></div></div>
+
+<div class="intro">
+<img class="original" src="assets/symbol-color.svg" alt="">
+<h1>Você atende o paciente.<br><span>A Orque atende o WhatsApp.</span></h1>
+<p>Um agente de IA treinado para atender os pacientes da sua clínica pelo WhatsApp. Ele tira dúvidas e ajuda a marcar, confirmar ou remarcar consultas.</p>
+<div class="actions"><a class="cta" data-wa><svg><use href="#wa"/></svg>Quero acesso antecipado</a><a href="#como" class="secondary glass">Como funciona ↓</a></div></div>
+</section>
+<section id="como" aria-label="Demonstração interativa">
+<div id="agenda" class="reveal"><small>Atendimento humanizado</small>
+<h2>Cada paciente chega<br><span>com uma pergunta.</span></h2>
+<p>O agente de IA da Orque responde no tom da sua clínica. Escolha sua área ou uma dúvida para ver a conversa.</p></div>
+<div class="studio">
+<div class="controls">
+<div class="switch glass" role="group" aria-label="Escolher demonstração"><button aria-pressed="true">Por área</button><button aria-pressed="false">Por assunto</button><button aria-pressed="false">Agendar por link</button></div>
+<div class="picker" role="group" aria-label="Conversas disponíveis"></div>
+<label class="mobileChoice"><select aria-label="Escolha uma conversa"></select></label>
+<div class="linkInfo" hidden><h3>O paciente escolhe o horário.</h3><p>Quem prefere agendar por conta própria pode usar o link da clínica. Os horários vêm da mesma agenda do WhatsApp.</p></div>
+</div>
+<div class="dialogue">
+<div class="identity"><img src="assets/symbol-color.svg" alt=""><div><strong id="practice">Consultório médico</strong><sub>Conversa ilustrativa com IA</sub></div>
+<div class="player"><button id="skip">Ler tudo</button><button id="replay" aria-label="Repetir conversa" title="Repetir conversa">↻</button></div></div>
+<div class="transcript"><div id="demo" aria-live="polite"></div></div>
+</div></div></section>
+<section id="publico"><div class="reveal"><small>Para quem é a Orque?</small><h2>De quem atende sozinho<br>a clínicas com equipe.</h2>
+<p>No consultório, a Orque responde enquanto você atende. Em clínicas com recepção, a equipe acompanha os agendamentos e assume a conversa quando precisar.</p>
+<ul><li>Médicos</li><li>Nutricionistas</li><li>Dentistas</li><li>Clínicas de saúde</li><li>Clínicas odontológicas</li><li>Clínicas de estética</li></ul>
+</div></section>
+<section id="contato"><div class="reveal"><h2>Vamos falar sobre<br>a sua rotina?</h2><p>Conte como você atende seus pacientes no WhatsApp e saiba mais sobre o acesso antecipado à Orque.</p><a class="cta" data-wa><svg><use href="#wa"/></svg>Quero acesso antecipado</a></div></section>
+<section id="duvidas"><h2>Dúvidas frequentes</h2>
+<details><summary>O paciente precisa instalar outro aplicativo?</summary><p>Ele pode conversar pelo WhatsApp ou abrir o link de agendamento no navegador.</p></details>
+<details><summary>A recepção pode assumir a conversa?</summary><p>Sim. A Orque responde a dúvidas administrativas pelo WhatsApp. A equipe pode assumir a conversa a qualquer momento. Orientações clínicas ficam com os profissionais de saúde.</p></details>
+<details><summary>Como a Orque aprende a responder aos meus pacientes?</summary><p>Na implantação, você orienta o atendimento com os serviços, convênios, horários e regras da clínica. Também define o tom das respostas e quais situações precisam da recepção.</p></details>
+<details><summary>Todo cancelamento vira uma nova consulta?</summary><p>Depende da antecedência, de alguém na lista de espera poder vir e da confirmação do novo horário. Uma falta descoberta depois da consulta não permite recuperar aquele horário.</p></details>
+<details><summary>Como participar do acesso antecipado?</summary><p><a data-wa>Fale com a Orque pelo WhatsApp</a> para conhecer a proposta e consultar a disponibilidade para sua clínica.</p></details></section>
+</main><footer><div><img class="logo" src="assets/lockup-horizontal-white.svg" alt="Orque"><p>Atendimento ao paciente<br>pelo WhatsApp.</p></div>
+<div><strong>Conheça</strong><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></div><div><strong>Contato</strong><a data-wa>(61) 93618-2176</a><a href="https://www.instagram.com/orque.br/">Instagram @orque.br</a></div><a href="#inicio">Voltar ao topo ↑</a></footer>
+</body></html>

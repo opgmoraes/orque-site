@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="540" viewBox="0 0 540 540">
+<defs>
+<linearGradient id="glass" x2=".78" y2="1"><stop stop-color="#edffff"/><stop offset=".22" stop-color="#68fbff"/><stop offset=".44" stop-color="#059fcf" stop-opacity=".6"/><stop offset=".54" stop-color="#defaff"/><stop offset=".65" stop-color="#4c91ff"/><stop offset=".9" stop-color="#3356ed" stop-opacity=".66"/><stop offset="1" stop-color="#9dbfff"/></linearGradient>
+<linearGradient id="rim" x2=".24" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#73efff"/><stop offset=".49" stop-color="#fff"/><stop offset=".8" stop-color="#61bbff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="10" result="a"/><feSpecularLighting in="a" surfaceScale="18" specularConstant="1.6" specularExponent="15" lighting-color="#fff" result="shine"><feDistantLight azimuth="230" elevation="54"/></feSpecularLighting><feComposite in="shine" in2="SourceAlpha" operator="in" result="cut"/><feComposite in="SourceGraphic" in2="cut" operator="arithmetic" k2="1" k3="1"/></filter>
+<g id="mark"><path  d="M325 46H202C108 46 36 118 36 211V304H182C194 304 201 297 201 285V234C201 222 208 215 220 215H325V46Z"/><rect x="213" y="227" width="113" height="94" rx="4" /><path  d="M359 231H504V349C504 436 439 494 352 494H213V352C213 340 220 333 232 333H322C334 333 341 326 341 314V249C341 237 347 231 359 231Z"/></g></defs>
+<use href="#mark" transform="translate(0 10)" fill="#1352bb" stroke="#5ebcff" stroke-width="4"/>
+<use href="#mark" fill="url(#glass)" stroke="url(#rim)" stroke-width="5" filter="url(#edge)"/>
+</svg>

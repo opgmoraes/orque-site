@@ -1,0 +1,51 @@
+/* Motion is additive: every resting state works with animation disabled. */
+.transcript{position:relative;overflow:clip;overflow-clip-margin:8px}
+.outgoing{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;gap:10px;padding-top:20px;pointer-events:none}
+.aurora{position:absolute;inset:-9%;z-index:-1;background:radial-gradient(ellipse 30% 46% at 18% 66%,#59ddd02b,transparent),radial-gradient(ellipse 30% 43% at 83% 62%,#7796ff30,transparent);pointer-events:none}
+#inicio.past .ghost,#inicio.past .ghost:after{animation-play-state:paused}
+h1 b{display:inline-block;font-weight:inherit;transform-origin:bottom}
+h1 span b{background:linear-gradient(105deg,#047f91,#1078cd 45%,#3857e3) var(--offset) 50% / 500% 100%;background-clip:text;color:transparent}
+.studio{transform-origin:50% 20%}
+.dialogue,.cta,.secondary{position:relative}
+.glass:after,.dialogue:after,.cta:after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(ellipse 32% 160% at var(--beam,25%) var(--light-y,0%),#ffffff55,transparent 94%);
+ opacity:.38;transition:opacity .38s
+}
+.dialogue:after{background:radial-gradient(circle at var(--beam,30%) var(--light-y,0%),#ffffff,#a6d6ff22 40%,transparent 60%);padding:2px;mask:linear-gradient(white,white) content-box,linear-gradient(white,white);mask-composite:exclude}
+header.glass:after{background:radial-gradient(ellipse 22% 100% at var(--beam,22%) 0,#ffffffe0,transparent),radial-gradient(ellipse 20% 45% at var(--beam,22%) 100%,#91e9ff73,transparent)}
+.glass:hover:after,.glass:active:after,.dialogue:hover:after,.cta:hover:after,.cta:active:after{opacity:.92}
+header.glass{transition:translate .5s cubic-bezier(.2,.8,.2,1),box-shadow .45s,background-color .45s}
+header.glass.compact{translate:0 -7px;background-color:#effaffab;box-shadow:inset 0 1px 2px white,inset 0 -2px 3px #528fc125,0 9px 28px #1238591b}
+header.glass>*{position:relative;z-index:1}
+header .contact svg,.cta svg{transition:translate .4s cubic-bezier(.2,.85,.25,1.4)}
+header .contact:hover svg{translate:2px -2px}
+.cta:hover svg{translate:0 -1px}
+.cta:after{background:radial-gradient(ellipse 45% 120% at var(--beam,20%) var(--light-y,0%),#ffffff3b,transparent)}
+:where(a,button,select,summary):focus-visible{outline:3px solid #2562df;outline-offset:4px}
+@media(max-width:820px){
+ header.glass nav{position:absolute}
+ header.glass.compact{translate:0 -4px}
+ .outgoing{padding-top:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pressed{scale:.958;transition:scale 85ms ease-out!important}
+ a:not(.pressed),button:not(.pressed),summary:not(.pressed),select:not(.pressed){transition:scale .48s cubic-bezier(.18,1.85,.36,1),transform .28s,background-color .3s,color .28s,box-shadow .3s}
+ .switch:before{transition:width .38s cubic-bezier(.18,.83,.27,1.05),transform .46s cubic-bezier(.21,.92,.24,1.08)}
+ .studio .picker button[aria-pressed=true]{position:relative;isolation:isolate;background:none;box-shadow:none}
+ .picker button[aria-pressed=true]:before{content:"";position:absolute;inset:0;background:white;border-radius:inherit;z-index:-1;box-shadow:0 6px 22px #15498612,inset 0 0 0 1px #dceafa}
+ .picker.sliding button[aria-pressed=true]:before{animation:glide .46s cubic-bezier(.2,.86,.21,1.04)}
+ @keyframes glide{from{transform:translateY(var(--jump))}}
+ .dialogue .msg{transform-origin:bottom left}.dialogue .mine{transform-origin:bottom right}
+ .studio .picker button:hover svg{transform:translateY(-1px) rotate(-5deg)}
+ .picker svg{transition:transform .34s}
+ header.open nav{animation:unfold .32s cubic-bezier(.2,.86,.25,1);transform-origin:top right}
+ @keyframes unfold{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+ summary:after{transition:rotate .35s}
+ details[open] summary:after{content:'+';rotate:45deg}
+}
+@media(prefers-reduced-motion:reduce){
+ .ghost,.ghost:after,.glass:after,.cta:after,.dialogue:after{animation:none!important;transition:none!important}
+ header.glass,.contact svg,.cta svg{transition:none!important}
+ .studio .picker button:hover,.contact:hover,.cta:hover,.secondary:hover{transform:none}
+}

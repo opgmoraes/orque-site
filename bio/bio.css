@@ -1,0 +1,55 @@
+.bio main>*{animation:none}
+.bio h1 b{display:inline-block;font-weight:inherit}
+.bio{overflow-x:clip}
+.bio:before{display:none}
+.depth{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-2}
+.depth div{position:absolute;right:-7%;bottom:-22%;width:min(68vw,790px);aspect-ratio:1;opacity:.09;
+ mask:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NDAiIGhlaWdodD0iNTQwIiB2aWV3Qm94PSIwIDAgNTQwIDU0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJPcnF1ZSI+PHBhdGggZmlsbD0iIzBEOERBNiIgZD0iTTMyNSA0NkgyMDJDMTA4IDQ2IDM2IDExOCAzNiAyMTFWMzA0SDE4MkMxOTQgMzA0IDIwMSAyOTcgMjAxIDI4NVYyMzRDMjAxIDIyMiAyMDggMjE1IDIyMCAyMTVIMzI1VjQ2WiIvPjxyZWN0IHg9IjIxMyIgeT0iMjI3IiB3aWR0aD0iMTEzIiBoZWlnaHQ9Ijk0IiByeD0iNCIgZmlsbD0iIzNDNjBFOSIvPjxwYXRoIGZpbGw9IiMwRDhEQTYiIGQ9Ik0zNTkgMjMxSDUwNFYzNDlDNTA0IDQzNiA0MzkgNDk0IDM1MiA0OTRIMjEzVjM1MkMyMTMgMzQwIDIyMCAzMzMgMjMyIDMzM0gzMjJDMzM0IDMzMyAzNDEgMzI2IDM0MSAzMTRWMjQ5QzM0MSAyMzcgMzQ3IDIzMSAzNTkgMjMxWiIvPjwvc3ZnPg==) center/contain no-repeat;
+ background:linear-gradient(125deg,#b1fff8 6%,#70efff33 39%,#fff 52%,#618fff55 74%,#fff);
+ background-size:180% 100%;transform:translate3d(var(--dx,0px),var(--dy,0px),0)}
+.bio a{position:relative;isolation:isolate;text-align:left;transform:none;touch-action:manipulation}
+.bio a:hover{transform:none}
+.bio a:not(.insta){border-radius:23px;overflow:hidden}
+.bio a:not(:first-of-type,.insta){
+ background:linear-gradient(124deg,#c4faff23,#ffffff09 48%,#a5d5ff21),#06234055;
+ border:1px solid #e5ffff35;
+ box-shadow:inset 0 1px 2px #deffff45,inset 0 -2px 5px #8bceff19,0 10px 30px #010d201d;
+ -webkit-backdrop-filter:blur(16px) saturate(145%);
+ backdrop-filter:blur(16px) saturate(145%)}
+.bio a:first-of-type{background:linear-gradient(110deg,#edfffe,white 45%,#eaf5ff);box-shadow:inset 0 1px 2px white,0 6px 25px #56deff22;color:#093b50}
+.bio a:not(.insta):before,.bio a:not(.insta):after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
+.bio a:not(.insta):before{background:radial-gradient(ellipse 38% 140% at var(--x,15%) var(--y,0%),#c1f7ff39,transparent),linear-gradient(112deg,transparent 33%,#fff2 48%,transparent 63%) -5% 0 / 260% 100% no-repeat;opacity:.48}
+.bio a:not(.insta):after{padding:1.3px;background:radial-gradient(ellipse 36% 170% at var(--x,16%) var(--y,0%),white,#a4ebff66 56%,transparent),radial-gradient(ellipse 28% 100% at calc(100% - var(--x,16%)) 100%,#c1eaffaa,transparent);mask:linear-gradient(white,white) content-box,linear-gradient(white,white);mask-composite:exclude}
+.bio a:focus-visible{outline:3px solid #94f9f1;outline-offset:5px}
+.bio a svg:first-child{width:21px;height:21px}
+.bio a.insta svg{width:17px;height:17px}
+@media(max-width:740px){.depth div{width:82vw;right:-17%;bottom:-3%}}
+@media(max-width:360px){.bio a:not(.insta){font-size:13px;padding:16px 12px;gap:8px}}
+@media(max-height:700px){.bio{padding-block:24px}.bio img{margin-bottom:24px}.bio p{margin:14px auto 26px}.bio a.insta{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){
+ .bio main a{transform:none!important;backdrop-filter:blur(16px) saturate(145%)!important}
+ .bio main a.insta{backdrop-filter:none!important}
+ .bio .depth div{transform:none}
+ .bio main a:before,.bio main a:after{--x:16%;--y:0%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .bio main>img,.bio main h1 b,.bio main p,.bio main a{animation:arrive .68s cubic-bezier(.18,.82,.24,1) backwards}
+ .bio main h1 b{animation-delay:95ms}.bio main h1 b:last-child{animation-delay:175ms}.bio main p{animation-delay:255ms}
+ .bio main a{animation-delay:320ms;transition:transform .42s cubic-bezier(.16,1,.3,1),scale .48s cubic-bezier(.19,1.72,.32,1),box-shadow .4s}
+ .bio main a:nth-of-type(2){animation-delay:395ms}.bio main a:nth-of-type(3){animation-delay:470ms}.bio main a.insta{animation-delay:545ms}
+ .bio a:not(.insta):before{animation:glint 1.7s ease-in-out .6s backwards;transition:opacity .3s}
+ .bio a:nth-of-type(2):before{animation-delay:.76s}.bio a:nth-of-type(3):before{animation-delay:.92s}
+ .bio main a svg{transition:translate .38s cubic-bezier(.15,1.55,.4,1)}
+ .bio main a:active{scale:.968;transition:scale 80ms ease-out}
+ .bio main a:is(:active,:focus-visible):before{opacity:1}
+ .depth div{animation:floatmark 17s ease-in-out infinite alternate}
+ @keyframes floatmark{from{rotate:-6deg;background-position:0% 50%}to{rotate:6deg;background-position:100% 50%}}
+ @keyframes arrive{from{opacity:0;translate:0 16px;filter:blur(5px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+ @keyframes glint{from{background-position:0 0,105% 0}to{background-position:0 0,-5% 0}}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .bio main a:hover{transform:perspective(850px) translateY(-3px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+ .bio main a:hover:before{opacity:1}
+ .bio main a:hover svg:last-child{translate:2px -2px}
+ .bio main a.insta:hover svg{translate:0 -2px}
+}
