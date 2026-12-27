@@ -1,27 +1,5 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const systemReduced=matchMedia('(prefers-reduced-motion: reduce)')
-let motionOn=false
-try{
- motionOn=new URLSearchParams(location.search).get('motion')==='on'||localStorage.getItem('orque-motion')==='on'
- if(motionOn)localStorage.setItem('orque-motion','on')
-}catch{}
-document.documentElement.classList.toggle('motion-on',motionOn)
-const reduced={get matches(){return systemReduced.matches&&!document.documentElement.classList.contains('motion-on')},addEventListener:(type,listener)=>systemReduced.addEventListener(type,listener)}
-if(systemReduced.matches){
- const toggle=document.createElement('button')
- toggle.className='motion-toggle'
- toggle.type='button'
- toggle.textContent=motionOn?'Reduzir movimento':'Ativar animações'
- toggle.setAttribute('aria-label',toggle.textContent)
- toggle.onclick=()=>{
-  try{localStorage.setItem('orque-motion',motionOn?'off':'on')}catch{}
-  const next=new URL(location.href)
-  next.searchParams.delete('motion')
-  history.replaceState(null,'',next)
-  location.reload()
- }
- document.body.append(toggle)
-}
+const reduced={matches:false,addEventListener(){}}
 function move(el,frames,duration=650,delay=0){
  if(!reduced.matches)return el.animate(frames,{duration,delay,easing:'cubic-bezier(.19,.8,.23,1)',fill:'backwards'})
 }

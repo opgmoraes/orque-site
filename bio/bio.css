@@ -26,13 +26,7 @@
 @media(max-width:740px){.depth div{width:82vw;right:-17%;bottom:-3%}}
 @media(max-width:360px){.bio a:not(.insta){font-size:13px;padding:16px 12px;gap:8px}}
 @media(max-height:700px){.bio{padding-block:24px}.bio img{margin-bottom:24px}.bio p{margin:14px auto 26px}.bio a.insta{margin-top:16px}}
-@media(prefers-reduced-motion:reduce){
- .bio main a{transform:none!important;backdrop-filter:blur(16px) saturate(145%)!important}
- .bio main a.insta{backdrop-filter:none!important}
- .bio .depth div{transform:none}
- .bio main a:before,.bio main a:after{--x:16%;--y:0%}
-}
-@media(prefers-reduced-motion:no-preference){
+@media all{
  .bio{background-size:112% 112%;animation:bioBreath 13s ease-in-out infinite alternate}
  .bio .depth{animation:bioDepth 11s ease-in-out infinite alternate}
  .bio main a:not(.insta):before{animation:bioSweep 8s ease-in-out 1.2s infinite}
@@ -53,7 +47,7 @@
  @keyframes arrive{from{opacity:0;translate:0 16px;filter:blur(5px)}to{opacity:1;translate:0 0;filter:blur(0)}}
  @keyframes glint{from{background-position:0 0,105% 0}to{background-position:0 0,-5% 0}}
 }
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+@media(hover:hover) and (pointer:fine){
  .bio main a:hover{transform:perspective(850px) translateY(-3px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
  .bio main a:hover:before{opacity:1}
  .bio main a:hover svg:last-child{translate:2px -2px}

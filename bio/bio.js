@@ -1,4 +1,4 @@
-const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+const motion={matches:true,addEventListener(){}}
 const links=[...document.querySelectorAll('main a:not(.insta)')]
 const depth=document.querySelector('.depth')
 const defs=document.querySelector('body>svg defs')
